@@ -1,12 +1,12 @@
 {
-  "id" : "app-licenses-1.1.0-SNAPSHOT.100200000011953",
+  "id" : "app-licenses-1.1.0-SNAPSHOT.100200000011978",
   "name" : "app-licenses",
-  "version" : "1.1.0-SNAPSHOT.100200000011953",
+  "version" : "1.1.0-SNAPSHOT.100200000011978",
   "description" : "Application descriptor for the FOLIO Licenses application",
   "modules" : [ {
-    "id" : "mod-licenses-6.4.0-SNAPSHOT.333",
+    "id" : "mod-licenses-6.4.0-SNAPSHOT.2009",
     "name" : "mod-licenses",
-    "version" : "6.4.0-SNAPSHOT.333"
+    "version" : "6.4.0-SNAPSHOT.2009"
   } ],
   "uiModules" : [ {
     "id" : "folio_licenses-12.2.1099000000000401",
@@ -23,7 +23,7 @@
     "preRelease" : "only"
   } ],
   "moduleDescriptors" : [ {
-    "id" : "mod-licenses-6.4.0-SNAPSHOT.333",
+    "id" : "mod-licenses-6.4.0-SNAPSHOT.2009",
     "name" : "mod-licenses",
     "provides" : [ {
       "id" : "licenses",
@@ -601,7 +601,7 @@
       "visible" : false
     } ],
     "launchDescriptor" : {
-      "dockerImage" : "folioci/mod-licenses:6.4.0-SNAPSHOT.333",
+      "dockerImage" : "folioci/mod-licenses:6.4.0-SNAPSHOT.2009",
       "dockerPull" : true,
       "env" : [ {
         "name" : "JAVA_OPTIONS",
