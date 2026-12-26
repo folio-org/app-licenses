@@ -1,12 +1,12 @@
 {
-  "id" : "app-licenses-1.1.0-SNAPSHOT.100200000011978",
+  "id" : "app-licenses-1.1.0-SNAPSHOT.100200000012016",
   "name" : "app-licenses",
-  "version" : "1.1.0-SNAPSHOT.100200000011978",
+  "version" : "1.1.0-SNAPSHOT.100200000012016",
   "description" : "Application descriptor for the FOLIO Licenses application",
   "modules" : [ {
-    "id" : "mod-licenses-6.4.0-SNAPSHOT.2009",
+    "id" : "mod-licenses-6.4.0-SNAPSHOT.2017",
     "name" : "mod-licenses",
-    "version" : "6.4.0-SNAPSHOT.2009"
+    "version" : "6.4.0-SNAPSHOT.2017"
   } ],
   "uiModules" : [ {
     "id" : "folio_licenses-12.2.1099000000000401",
@@ -23,7 +23,7 @@
     "preRelease" : "only"
   } ],
   "moduleDescriptors" : [ {
-    "id" : "mod-licenses-6.4.0-SNAPSHOT.2009",
+    "id" : "mod-licenses-6.4.0-SNAPSHOT.2017",
     "name" : "mod-licenses",
     "provides" : [ {
       "id" : "licenses",
@@ -601,7 +601,7 @@
       "visible" : false
     } ],
     "launchDescriptor" : {
-      "dockerImage" : "folioci/mod-licenses:6.4.0-SNAPSHOT.2009",
+      "dockerImage" : "folioci/mod-licenses:6.4.0-SNAPSHOT.2017",
       "dockerPull" : true,
       "env" : [ {
         "name" : "JAVA_OPTIONS",
@@ -624,6 +624,22 @@
       }, {
         "name" : "DB_MAXPOOLSIZE",
         "value" : "50"
+      }, {
+        "name" : "KAFKA_HOST",
+        "value" : "kafka",
+        "description" : "Kafka broker hostname"
+      }, {
+        "name" : "KAFKA_PORT",
+        "value" : "9092",
+        "description" : "Kafka broker port"
+      }, {
+        "name" : "ENV",
+        "value" : "folio",
+        "description" : "The logical name of the deployment; used as the topic-name prefix (must be unique across all environments using the same shared Kafka cluster)"
+      }, {
+        "name" : "KAFKA_TENANT_COLLECTION",
+        "value" : "ALL",
+        "description" : "Tenant partitioning mode for Kafka topics. 'ALL' (default, matches folio-kafka-wrapper) publishes every tenant's events to a single topic per entity (e.g. 'folio.ALL.licenses.license'); consumers route by the 'tenant' field in the event envelope. Any other value falls back to per-tenant topics (e.g. 'folio.diku.licenses.license')."
       } ],
       "dockerArgs" : {
         "HostConfig" : {
